@@ -90,7 +90,7 @@ export default async function CapstonePage() {
         <h2 className="text-2xl font-bold">Why not the other option?</h2>
         {/* TODO(yours): rewrite — say what they give up and what they avoid. */}
         <p className="mt-3 max-w-prose text-muted">
-          {other.label} has a higher typical week ({money(otherOut.typical)}), but it misses the{" "}
+          {other.label} has a higher typical week ({money(otherOut.typical)}), but profit is less than the{" "}
           {money(probe.limit.atLeast)} floor {in100(otherOut.chanceShort)} weeks — more often than the{" "}
           {in100(probe.limit.maxChance)} you said you can accept. Choosing {chosen.label} sacrifices some profit but is less risky.
           
@@ -105,7 +105,7 @@ export default async function CapstonePage() {
         </div>
         <p className="mt-3 text-sm text-muted">
           Each chart is 10,000 possible weeks. The dashed line is your {money(probe.limit.atLeast)}{" "}
-          limit. More mass left of the line means more weeks that fall short.
+          limit. Taller lines to the left means more weeks that profit is under $900.
         </p>
       </section>
 
@@ -115,11 +115,11 @@ export default async function CapstonePage() {
         {/* TODO(yours): rewrite the uncertainty paragraph in your voice. */}
         <p data-capstone="uncertainty" className="mt-3 max-w-prose text-muted">
           For {chosen.label}, nine weeks in ten is between {money(chosenOut.low)} and{" "}
-          {money(chosenOut.high)}. For {other.label}, that band is {money(otherOut.low)} to{" "}
+          {money(chosenOut.high)}. For {other.label}, it is closer to {money(otherOut.low)} to{" "}
           {money(otherOut.high)}. In the same simulated week, {chosen.label} beats {other.label}{" "}
           {beatsPct} times in 100.{" "}
           {thin
-            ? `The average daily demand rests on only ${thin.basedOn} past days; more days of sales would narrow both pictures and could change which option looks safer.`
+            ? `The average daily demand rests on only ${thin.basedOn} past days; more days of sales could change which option looks safer.`
             : "More days of sales would narrow both pictures."}
         </p>
         {/* TODO(yours): optional — what would change the recommendation (lower limit, steadier demand). */}
