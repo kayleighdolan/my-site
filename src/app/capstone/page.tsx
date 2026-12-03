@@ -92,8 +92,8 @@ export default async function CapstonePage() {
         <p className="mt-3 max-w-prose text-muted">
           {other.label} has a higher typical week ({money(otherOut.typical)}), but it misses the{" "}
           {money(probe.limit.atLeast)} floor {in100(otherOut.chanceShort)} weeks — more often than the{" "}
-          {in100(probe.limit.maxChance)} you said you can accept. Choosing {chosen.label} gives up some
-          typical profit to stay inside that risk.
+          {in100(probe.limit.maxChance)} you said you can accept. Choosing {chosen.label} sacrifices some profit but is less risky.
+          
         </p>
         <div data-capstone="outcome-chart" className="mt-6">
           <OutcomeHistograms
@@ -114,7 +114,7 @@ export default async function CapstonePage() {
         <h2 className="text-2xl font-bold">How sure can I be?</h2>
         {/* TODO(yours): rewrite the uncertainty paragraph in your voice. */}
         <p data-capstone="uncertainty" className="mt-3 max-w-prose text-muted">
-          For {chosen.label}, nine weeks in ten land between {money(chosenOut.low)} and{" "}
+          For {chosen.label}, nine weeks in ten is between {money(chosenOut.low)} and{" "}
           {money(chosenOut.high)}. For {other.label}, that band is {money(otherOut.low)} to{" "}
           {money(otherOut.high)}. In the same simulated week, {chosen.label} beats {other.label}{" "}
           {beatsPct} times in 100.{" "}
